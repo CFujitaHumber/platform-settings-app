@@ -6,17 +6,31 @@
  */
 
 import {
-  SafeAreaProvider,
+	SafeAreaProvider,
 } from 'react-native-safe-area-context';
-import SettingsScreen from './src/screens/SettingsScreen';
 
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { HomeScreen, SettingsScreen } from './src/screens';
+
+import { NavigationContainer } from '@react-navigation/native';
+const Stack = createNativeStackNavigator();
+
+function RootStack() {
+	return (
+		<Stack.Navigator initialRouteName="Home">
+			<Stack.Screen name='Home' component={HomeScreen} />
+			<Stack.Screen name='Settings' component={SettingsScreen} />
+		</Stack.Navigator>
+	)
+}
 function App() {
-
-  return (
-    <SafeAreaProvider>
-      <SettingsScreen />
-    </SafeAreaProvider>
-  );
+	return (
+		<NavigationContainer>
+			<SafeAreaProvider>
+				<RootStack />
+			</SafeAreaProvider>
+		</NavigationContainer>
+	);
 }
 
 
